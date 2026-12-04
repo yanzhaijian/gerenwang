@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>刘子钦 · 俏皮野兽派个人简介</title>
+  <style>
+    /* ===== RESET & GLOBAL ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #000000;
+      font-family: 'Space Grotesk', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 2rem 1.5rem;
+      position: relative;
+    }
+
+    /* 语言切换按钮 */
+    .lang-switch {
+      position: fixed;
+      top: 1.5rem;
+      right: 1.5rem;
+      z-index: 100;
+      background-color: #ffe66d;
+      border: 4px solid #000;
+      padding: 0.5rem 1.2rem;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      box-shadow: 5px 5px 0px #ff6b6b;
+      transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform: rotate(1deg);
+      color: #000;
+    }
+
+    .lang-switch:hover {
+      box-shadow: 5px 5px 0px #4ecdc4;
+      transform: rotate(-1deg) scale(1.02);
+    }
+
+    .lang-switch:active {
+      box-shadow: 0px 0px 0px #000;
+      transform: translate(5px, 5px) scale(0.96);
+    }
+
+    /* 主卡片 */
+    .card {
+      max-width: 1000px;
+      width: 100%;
+      background-color: #ffffff;
+      border: 4px solid #000000;
+      box-shadow: 12px 12px 0px #4ecdc4;
+      padding: 2rem 2.5rem;
+      transition: box-shadow 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform: rotate(-0.5deg);
+    }
+
+    .card:hover {
+      box-shadow: 12px 12px 0px #ff6b6b;
+      transform: rotate(0.8deg) scale(1.005);
+    }
+
+    /* ===== 头部 ===== */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+      gap: 1.5rem;
+    }
+
+    .name-title {
+      border-left: 10px solid #ff6b6b;
+      padding-left: 1.2rem;
+    }
+
+    .name {
+      font-size: 3.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: #000;
+      text-transform: uppercase;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .tagline {
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: #222;
+      margin-top: 0.3rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .tagline .dot {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      background-color: #4ecdc4;
+      border: 2px solid #000;
+    }
+
+    /* 右上角照片区域 */
+    .photo-area {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.6rem;
+    }
+
+    .photo-frame {
+      position: relative;
+      width: 130px;
+      height: 130px;
+      background-color: #ffe66d;
+      border: 4px solid #000;
+      box-shadow: 6px 6px 0px #ff6b6b;
+      transform: rotate(1deg);
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: #000;
+      line-height: 1.3;
+      padding: 0.5rem;
+    }
+
+    .photo-frame:hover {
+      box-shadow: 6px 6px 0px #4ecdc4;
+      transform: rotate(-2deg) scale(0.98);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-frame .photo-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.3rem;
+      pointer-events: none;
+    }
+
+    .photo-frame .photo-placeholder .plus-icon {
+      font-size: 1.8rem;
+      font-weight: 800;
+      line-height: 1;
+      background-color: #000;
+      color: #fff;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: rotate(-2deg);
+    }
+
+    .photo-frame input[type="file"] {
+      display: none;
+    }
+
+    .photo-actions {
+      display: flex;
+      gap: 0.4rem;
+    }
+
+    .photo-btn {
+      background-color: #4ecdc4;
+      border: 3px solid #000;
+      padding: 0.35rem 0.7rem;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.75rem;
+      cursor: pointer;
+      color: #000;
+      box-shadow: 3px 3px 0px #000;
+      transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform: rotate(-0.5deg);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .photo-btn:hover {
+      box-shadow: 0px 0px 0px #000;
+      transform: translate(3px, 3px) scale(0.97);
+    }
+
+    .photo-btn:active {
+      box-shadow: none;
+      transform: translate(4px, 4px) scale(0.95);
+    }
+
+    .photo-btn.clear-btn {
+      background-color: #ff6b6b;
+      display: none;
+    }
+
+    .photo-btn.clear-btn.show {
+      display: inline-block;
+    }
+
+    /* ===== 简介 ===== */
+    .bio-section {
+      margin: 2.5rem 0 2rem;
+    }
+
+    .bio-text {
+      background-color: #f5f5f5;
+      border: 4px solid #000;
+      padding: 1.5rem 1.8rem;
+      font-size: 1.1rem;
+      line-height: 1.6;
+      color: #111;
+      box-shadow: 8px 8px 0px #95e1d3;
+      transform: rotate(-0.3deg);
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .bio-text:hover {
+      box-shadow: 8px 8px 0px #f38181;
+      transform: rotate(0.4deg);
+    }
+
+    .highlight {
+      background-color: #ffe66d;
+      padding: 0 0.2rem;
+      font-weight: 700;
+      border-bottom: 3px solid #000;
+    }
+
+    .highlight-teal {
+      background-color: #4ecdc4;
+      color: #000;
+      font-weight: 700;
+      padding: 0 0.2rem;
+    }
+
+    /* ===== 技能 ===== */
+    .skills-title {
+      font-size: 2rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .skills-title::after {
+      content: '';
+      flex: 1;
+      height: 4px;
+      background-color: #000;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+      margin-bottom: 2rem;
+    }
+
+    .skill-card {
+      display: block;
+      background-color: #ffffff;
+      border: 4px solid #000;
+      padding: 1.2rem 1rem;
+      box-shadow: 6px 6px 0px #ffe66d;
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform: rotate(-1deg);
+      text-align: center;
+      text-decoration: none;
+      color: #000;
+      cursor: pointer;
+    }
+
+    .skill-card:nth-child(1) { transform: rotate(-1deg); box-shadow: 6px 6px 0px #ffe66d; }
+    .skill-card:nth-child(2) { transform: rotate(1.2deg); box-shadow: 6px 6px 0px #ff6b6b; }
+    .skill-card:nth-child(3) { transform: rotate(-0.8deg); box-shadow: 6px 6px 0px #4ecdc4; }
+    .skill-card:nth-child(4) { transform: rotate(1.5deg); box-shadow: 6px 6px 0px #f38181; }
+    .skill-card:nth-child(5) { transform: rotate(-1.2deg); box-shadow: 6px 6px 0px #95e1d3; }
+    .skill-card:nth-child(6) { transform: rotate(0.5deg); box-shadow: 6px 6px 0px #ffe66d; }
+
+    .skill-card:hover {
+      box-shadow: 6px 6px 0px #000000;
+      transform: rotate(0deg) scale(1.02);
+    }
+
+    .skill-icon {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      display: inline-block;
+      color: #000;
+      background-color: #ffe66d;
+      padding: 0.2rem 0.6rem;
+      border: 2px solid #000;
+      transform: rotate(-2deg);
+    }
+
+    .skill-card:nth-child(2) .skill-icon { background-color: #ff6b6b; }
+    .skill-card:nth-child(3) .skill-icon { background-color: #4ecdc4; }
+    .skill-card:nth-child(4) .skill-icon { background-color: #f38181; }
+    .skill-card:nth-child(5) .skill-icon { background-color: #95e1d3; }
+    .skill-card:nth-child(6) .skill-icon { background-color: #ffe66d; }
+
+    .skill-name {
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: 0.02em;
+    }
+
+    /* 技能详情 */
+    .skill-detail {
+      margin: 2.5rem 0 1.5rem;
+      padding: 1.5rem;
+      border: 4px solid #000;
+      background-color: #fafafa;
+      scroll-margin-top: 2rem;
+      transition: box-shadow 0.2s ease;
+    }
+
+    .skill-detail:nth-of-type(1) { box-shadow: 8px 8px 0px #ffe66d; }
+    .skill-detail:nth-of-type(2) { box-shadow: 8px 8px 0px #ff6b6b; }
+    .skill-detail:nth-of-type(3) { box-shadow: 8px 8px 0px #4ecdc4; }
+    .skill-detail:nth-of-type(4) { box-shadow: 8px 8px 0px #f38181; }
+    .skill-detail:nth-of-type(5) { box-shadow: 8px 8px 0px #95e1d3; }
+    .skill-detail:nth-of-type(6) { box-shadow: 8px 8px 0px #ffe66d; }
+
+    .skill-detail:hover {
+      box-shadow: 8px 8px 0px #000;
+    }
+
+    .skill-detail h3 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.8rem;
+      border-bottom: 4px solid #000;
+      padding-bottom: 0.5rem;
+    }
+
+    .skill-detail h3 .detail-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      background-color: #ffe66d;
+      border: 3px solid #000;
+      font-size: 1.4rem;
+      transform: rotate(-2deg);
+    }
+
+    .skill-detail p {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: #222;
+    }
+
+    /* ===== 作品 ===== */
+    .works-section {
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 4px solid #000;
+    }
+
+    .works-title {
+      font-size: 1.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .works-title::before {
+      content: '◆';
+      color: #f38181;
+      font-size: 1.6rem;
+    }
+
+    .works-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .work-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      background-color: #fafafa;
+      border: 4px solid #000;
+      padding: 1.1rem 1.3rem;
+      box-shadow: 6px 6px 0px #95e1d3;
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform: rotate(0.2deg);
+      position: relative;
+    }
+
+    .work-item:hover {
+      box-shadow: 6px 6px 0px #000;
+      transform: rotate(0deg) translateX(3px);
+    }
+
+    .work-index {
+      background-color: #000;
+      color: #fff;
+      font-weight: 800;
+      font-size: 1rem;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transform: rotate(2deg);
+    }
+
+    .work-content {
+      flex: 1;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .work-image {
+      width: 90px;
+      height: 90px;
+      flex-shrink: 0;
+      border: 3px solid #000;
+      background-color: #ffe66d;
+      overflow: hidden;
+      transform: rotate(-1deg);
+      transition: transform 0.15s ease;
+    }
+
+    .work-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .work-image:hover {
+      transform: rotate(1deg) scale(1.05);
+    }
+
+    .work-text {
+      flex: 1;
+    }
+
+    .work-name {
+      font-weight: 800;
+      font-size: 1.1rem;
+      margin-bottom: 0.3rem;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .work-tag {
+      font-size: 0.75rem;
+      background-color: #ffe66d;
+      border: 2px solid #000;
+      padding: 0.1rem 0.5rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .work-desc {
+      font-size: 0.95rem;
+      color: #333;
+      line-height: 1.5;
+    }
+
+    .work-remove {
+      flex-shrink: 0;
+      background-color: #ff6b6b;
+      border: 3px solid #000;
+      color: #000;
+      font-weight: 800;
+      font-size: 1rem;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform: rotate(-1deg);
+      font-family: inherit;
+      line-height: 1;
+    }
+
+    .work-remove:hover {
+      box-shadow: 3px 3px 0px #000;
+      transform: translate(-2px, -2px);
+    }
+
+    .work-remove:active {
+      box-shadow: none;
+      transform: translate(2px, 2px) scale(0.92);
+    }
+
+    .works-empty {
+      text-align: center;
+      padding: 1.5rem;
+      border: 4px dashed #000;
+      background-color: #f5f5f5;
+      color: #555;
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+    }
+
+    .work-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 0.8rem;
+      align-items: stretch;
+      background-color: #fafafa;
+      border: 4px solid #000;
+      padding: 1.2rem;
+      box-shadow: 6px 6px 0px #ffe66d;
+      transform: rotate(-0.3deg);
+    }
+
+    .work-form input[type="text"] {
+      background-color: #ffffff;
+      border: 3px solid #000;
+      padding: 0.65rem 0.9rem;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #000;
+      outline: none;
+      transition: box-shadow 0.15s ease;
+    }
+
+    .work-form input[type="text"]::placeholder {
+      color: #999;
+      font-weight: 500;
+    }
+
+    .work-form input[type="text"]:focus {
+      box-shadow: 4px 4px 0px #4ecdc4;
+    }
+
+    .work-form input.work-desc-input {
+      grid-column: 1 / -1;
+    }
+
+    .work-image-upload {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .work-image-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background-color: #4ecdc4;
+      border: 3px solid #000;
+      padding: 0.5rem 1rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      box-shadow: 3px 3px 0px #000;
+      transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform: rotate(-0.5deg);
+    }
+
+    .work-image-label:hover {
+      box-shadow: 0px 0px 0px #000;
+      transform: translate(3px, 3px) scale(0.97);
+    }
+
+    .work-image-label:active {
+      box-shadow: none;
+      transform: translate(4px, 4px) scale(0.95);
+    }
+
+    .work-image-label input[type="file"] {
+      display: none;
+    }
+
+    .work-image-preview {
+      width: 60px;
+      height: 60px;
+      border: 3px solid #000;
+      background-color: #ffe66d;
+      overflow: hidden;
+      display: none;
+      flex-shrink: 0;
+    }
+
+    .work-image-preview.show {
+      display: block;
+    }
+
+    .work-image-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .work-image-clear {
+      display: none;
+      background-color: #ff6b6b;
+      border: 2px solid #000;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 0.3rem 0.6rem;
+      cursor: pointer;
+      color: #000;
+    }
+
+    .work-image-clear.show {
+      display: inline-block;
+    }
+
+    .work-add-btn {
+      background-color: #4ecdc4;
+      border: 3px solid #000;
+      padding: 0.65rem 1.4rem;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      color: #000;
+      box-shadow: 4px 4px 0px #000;
+      transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform: rotate(0.5deg);
+    }
+
+    .work-add-btn:hover {
+      box-shadow: 0px 0px 0px #000;
+      transform: translate(4px, 4px) scale(0.97);
+    }
+
+    .work-add-btn:active {
+      box-shadow: none;
+      transform: translate(6px, 6px) scale(0.95);
+    }
+
+    /* ===== 联系方式（4个板块填充整行） ===== */
+    .contact-section {
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 4px solid #000;
+    }
+
+    .contact-title {
+      font-size: 1.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .contact-title::before {
+      content: '◆';
+      color: #4ecdc4;
+      font-size: 1.6rem;
+    }
+
+    /* 4列等宽，填满整行 */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-item {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.4rem;
+      background-color: #ffffff;
+      border: 4px solid #000;
+      padding: 1rem 1.1rem;
+      text-decoration: none;
+      color: #000;
+      box-shadow: 5px 5px 0px #ffe66d;
+      transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform: rotate(-0.8deg);
+      cursor: pointer;
+    }
+
+    .contact-item:nth-child(1) { box-shadow: 5px 5px 0px #4ecdc4; transform: rotate(-0.8deg); }
+    .contact-item:nth-child(2) { box-shadow: 5px 5px 0px #ff6b6b; transform: rotate(0.9deg); }
+    .contact-item:nth-child(3) { box-shadow: 5px 5px 0px #ffe66d; transform: rotate(-1.1deg); }
+    .contact-item:nth-child(4) { box-shadow: 5px 5px 0px #f38181; transform: rotate(0.5deg); }
+
+    .contact-item:hover {
+      box-shadow: 0px 0px 0px #000;
+      transform: translate(4px, 4px) scale(0.97);
+    }
+
+    .contact-item:active {
+      box-shadow: none;
+      transform: translate(6px, 6px) scale(0.95);
+    }
+
+    .contact-label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background-color: #000;
+      color: #fff;
+      padding: 0.15rem 0.6rem;
+    }
+
+    .contact-item:nth-child(1) .contact-label { background-color: #000; }
+    .contact-item:nth-child(2) .contact-label { background-color: #ff6b6b; color: #000; }
+    .contact-item:nth-child(3) .contact-label { background-color: #ffe66d; color: #000; }
+    .contact-item:nth-child(4) .contact-label { background-color: #4ecdc4; color: #000; }
+
+    .contact-value {
+      font-weight: 700;
+      font-size: 1rem;
+      word-break: break-all;
+    }
+
+    .contact-footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: flex-end;
+      align-items: center;
+      margin-top: 1.5rem;
+    }
+
+    .geo-deco {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .square {
+      width: 20px;
+      height: 20px;
+      background-color: #4ecdc4;
+      border: 3px solid #000;
+      transform: rotate(15deg);
+    }
+
+    .triangle {
+      width: 0;
+      height: 0;
+      border-left: 12px solid transparent;
+      border-right: 12px solid transparent;
+      border-bottom: 20px solid #ff6b6b;
+      transform: rotate(-10deg);
+    }
+
+    .circle {
+      width: 20px;
+      height: 20px;
+      background-color: #ffe66d;
+      border: 3px solid #000;
+      transform: rotate(45deg);
+    }
+
+    /* 响应式 */
+    @media (max-width: 800px) {
+      .work-form { grid-template-columns: 1fr; }
+      .work-content { flex-direction: column; }
+    }
+
+    @media (max-width: 600px) {
+      .card { padding: 1.5rem; box-shadow: 8px 8px 0px #4ecdc4; }
+      .name { font-size: 2.2rem; }
+      .header { flex-direction: column-reverse; align-items: flex-start; }
+      .photo-area { align-self: flex-end; }
+      .photo-frame { width: 100px; height: 100px; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+      .lang-switch { top: 1rem; right: 1rem; padding: 0.4rem 0.9rem; font-size: 0.8rem; }
+      .contact-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 400px) {
+      .skills-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <button class="lang-switch" id="langSwitch" aria-label="切换语言">EN</button>
+
+  <main class="card">
+    <!-- 头部 -->
+    <header class="header">
+      <div class="name-title">
+        <h1 class="name">
+          <span data-i18n="name_first">刘</span>
+          <span data-i18n="name_middle">子</span>
+          <span data-i18n="name_last">钦</span>
+        </h1>
+        <p class="tagline">
+          <span class="dot"></span> 
+          <span data-i18n="tagline">郑州财经学院 · 智能工程学院 · 智能制造专业</span>
+        </p>
+      </div>
+
+      <div class="photo-area">
+        <label class="photo-frame" id="photoFrame" for="photoInput">
+          <span class="photo-placeholder" id="photoPlaceholder">
+            <span class="plus-icon">+</span>
+            <span data-i18n="photo_placeholder">点击上传照片</span>
+          </span>
+          <img id="photoImg" src="" alt="个人照片" style="display:none;">
+          <input type="file" id="photoInput" accept="image/*">
+        </label>
+        <div class="photo-actions">
+          <button type="button" class="photo-btn clear-btn" id="photoClearBtn" data-i18n="photo_clear">清除</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 简介 -->
+    <section class="bio-section">
+      <p class="bio-text" data-i18n="bio">
+        你好！我是 <span class="highlight">刘子钦</span>，来自 <span class="highlight-teal">郑州财经学院</span>，就读于 <span class="highlight-teal">智能工程学院</span> 的 <span class="highlight">智能制造专业</span>。
+        我热衷于将 <strong>工程思维</strong> 与 <strong>创意设计</strong> 结合，喜欢探索智能硬件、工业机器人以及数字化制造领域。在代码与机械之间，我寻找那种刚刚好的「精密感」——不超过 3 度的旋转误差，彩色硬阴影的跳跃，以及按下按钮时的那种回弹。
+        <br><br>
+        目前专注于 <strong>智能制造与 Neo-Brutalist Playful</strong> 风格的跨学科实践，喜欢用几何图形和纯色块讲故事，也喜欢用传感器和执行器让想法动起来。不追求圆滑，只追求有趣且耐用。
+      </p>
+    </section>
+
+    <!-- 技能 -->
+    <h2 class="skills-title" data-i18n="skills_title">技能 · 工具箱</h2>
+    <div class="skills-grid">
+      <a href="#skill-smart-manufacturing" class="skill-card">
+        <span class="skill-icon">⚙️</span>
+        <div class="skill-name" data-i18n="skill1">智能制造</div>
+      </a>
+      <a href="#skill-robotics" class="skill-card">
+        <span class="skill-icon">🤖</span>
+        <div class="skill-name" data-i18n="skill2">工业机器人</div>
+      </a>
+      <a href="#skill-cad" class="skill-card">
+        <span class="skill-icon">📐</span>
+        <div class="skill-name" data-i18n="skill3">CAD/CAM</div>
+      </a>
+      <a href="#skill-plc" class="skill-card">
+        <span class="skill-icon">🔌</span>
+        <div class="skill-name" data-i18n="skill4">PLC编程</div>
+      </a>
+      <a href="#skill-python" class="skill-card">
+        <span class="skill-icon">🐍</span>
+        <div class="skill-name" data-i18n="skill5">Python</div>
+      </a>
+      <a href="#skill-data" class="skill-card">
+        <span class="skill-icon">📊</span>
+        <div class="skill-name" data-i18n="skill6">数据分析</div>
+      </a>
+    </div>
+
+    <!-- 技能详情 -->
+    <section id="skill-smart-manufacturing" class="skill-detail">
+      <h3><span class="detail-icon">⚙️</span> <span data-i18n="detail1_title">智能制造</span></h3>
+      <p data-i18n="detail1_desc">熟悉智能制造系统架构，了解MES、ERP等工业信息化系统的基本原理。参与过数字化车间实训，掌握生产流程优化与设备联网的基本方法。</p>
+    </section>
+
+    <section id="skill-robotics" class="skill-detail">
+      <h3><span class="detail-icon">🤖</span> <span data-i18n="detail2_title">工业机器人</span></h3>
+      <p data-i18n="detail2_desc">掌握六轴工业机器人的基本原理与编程方法，能够完成简单的轨迹示教与逻辑控制。曾参与智能分拣机械臂的课程设计项目。</p>
+    </section>
+
+    <section id="skill-cad" class="skill-detail">
+      <h3><span class="detail-icon">📐</span> <span data-i18n="detail3_title">CAD/CAM</span></h3>
+      <p data-i18n="detail3_desc">熟练使用SolidWorks、AutoCAD进行三维建模与工程图绘制，了解CAM加工流程，能够完成从设计到数控编程的基本操作。</p>
+    </section>
+
+    <section id="skill-plc" class="skill-detail">
+      <h3><span class="detail-icon">🔌</span> <span data-i18n="detail4_title">PLC编程</span></h3>
+      <p data-i18n="detail4_desc">掌握西门子S7-200/1200系列PLC的基本编程与调试，能够使用梯形图完成电机控制、传感器信号处理等典型工业控制任务。</p>
+    </section>
+
+    <section id="skill-python" class="skill-detail">
+      <h3><span class="detail-icon">🐍</span> <span data-i18n="detail5_title">Python</span></h3>
+      <p data-i18n="detail5_desc">能够使用Python进行数据处理、脚本编写与简单的机器学习应用。在课程项目中用Python实现视觉识别与机械臂协同控制。</p>
+    </section>
+
+    <section id="skill-data" class="skill-detail">
+      <h3><span class="detail-icon">📊</span> <span data-i18n="detail6_title">数据分析</span></h3>
+      <p data-i18n="detail6_desc">具备使用Excel、Python(pandas/matplotlib)进行数据清洗、分析与可视化的能力。曾为数字化车间看板项目开发实时数据展示功能。</p>
+    </section>
+
+    <!-- 作品 -->
+    <div class="works-section">
+      <h2 class="works-title" data-i18n="works_title">作品</h2>
+      <div class="works-list" id="worksList"></div>
+      <div class="works-empty" id="worksEmpty" data-i18n="works_empty">还没有作品，在下方添加吧！</div>
+
+      <form class="work-form" id="workForm">
+        <input type="text" id="workName" placeholder="作品名称" data-i18n-placeholder="form_name_placeholder" required>
+        <input type="text" id="workTag" placeholder="标签（如：课程设计）" data-i18n-placeholder="form_tag_placeholder">
+        <button type="submit" class="work-add-btn" data-i18n="form_add_btn">添加</button>
+        <input type="text" id="workDesc" class="work-desc-input" placeholder="作品描述（可选）" data-i18n-placeholder="form_desc_placeholder">
+        <div class="work-image-upload">
+          <label class="work-image-label">
+            <span data-i18n="form_image_label">选择图片</span>
+            <input type="file" id="workImage" accept="image/*">
+          </label>
+          <div class="work-image-preview" id="workImagePreview">
+            <img id="workImagePreviewImg" src="" alt="预览">
+          </div>
+          <button type="button" class="work-image-clear" id="workImageClear" data-i18n="form_image_clear">清除</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- 联系方式（4个板块填充整行） -->
+    <div class="contact-section">
+      <h2 class="contact-title" data-i18n="contact_title">联系方式</h2>
+      <div class="contact-grid">
+        <a href="weixin://" class="contact-item" aria-label="微信">
+          <span class="contact-label" data-i18n="contact_wechat">微信</span>
+          <span class="contact-value" data-i18n="wechat_id">LiuZiQin20071212</span>
+        </a>
+        <a href="mqqwpa://im/chat?chat_type=wpa&uin=3253500385" class="contact-item" aria-label="QQ">
+          <span class="contact-label" data-i18n="contact_qq">QQ</span>
+          <span class="contact-value" data-i18n="qq_id">3253500385</span>
+        </a>
+        <a href="tel:+8618695817670" class="contact-item" aria-label="电话">
+          <span class="contact-label" data-i18n="contact_phone">电话</span>
+          <span class="contact-value" data-i18n="phone_number">186 9581 7670</span>
+        </a>
+        <a href="mailto:3253500385@qq.com" class="contact-item" aria-label="个人邮箱">
+          <span class="contact-label" data-i18n="contact_email">个人邮箱</span>
+          <span class="contact-value" data-i18n="email_address">3253500385@qq.com</span>
+        </a>
+      </div>
+      <div class="contact-footer">
+        <div class="geo-deco" aria-hidden="true">
+          <div class="square"></div>
+          <div class="triangle"></div>
+          <div class="circle"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function() {
+      const translations = {
+        zh: {
+          name_first: '刘', name_middle: '子', name_last: '钦',
+          tagline: '郑州财经学院 · 智能工程学院 · 智能制造专业',
+          photo_placeholder: '点击上传照片', photo_clear: '清除',
+          bio: '你好！我是 <span class="highlight">刘子钦</span>，来自 <span class="highlight-teal">郑州财经学院</span>，就读于 <span class="highlight-teal">智能工程学院</span> 的 <span class="highlight">智能制造专业</span>。我热衷于将 <strong>工程思维</strong> 与 <strong>创意设计</strong> 结合，喜欢探索智能硬件、工业机器人以及数字化制造领域。在代码与机械之间，我寻找那种刚刚好的「精密感」——不超过 3 度的旋转误差，彩色硬阴影的跳跃，以及按下按钮时的那种回弹。<br><br>目前专注于 <strong>智能制造与 Neo-Brutalist Playful</strong> 风格的跨学科实践，喜欢用几何图形和纯色块讲故事，也喜欢用传感器和执行器让想法动起来。不追求圆滑，只追求有趣且耐用。',
+          skills_title: '技能 · 工具箱',
+          skill1: '智能制造', skill2: '工业机器人', skill3: 'CAD/CAM',
+          skill4: 'PLC编程', skill5: 'Python', skill6: '数据分析',
+          detail1_title: '智能制造', detail1_desc: '熟悉智能制造系统架构，了解MES、ERP等工业信息化系统的基本原理。参与过数字化车间实训，掌握生产流程优化与设备联网的基本方法。',
+          detail2_title: '工业机器人', detail2_desc: '掌握六轴工业机器人的基本原理与编程方法，能够完成简单的轨迹示教与逻辑控制。曾参与智能分拣机械臂的课程设计项目。',
+          detail3_title: 'CAD/CAM', detail3_desc: '熟练使用SolidWorks、AutoCAD进行三维建模与工程图绘制，了解CAM加工流程，能够完成从设计到数控编程的基本操作。',
+          detail4_title: 'PLC编程', detail4_desc: '掌握西门子S7-200/1200系列PLC的基本编程与调试，能够使用梯形图完成电机控制、传感器信号处理等典型工业控制任务。',
+          detail5_title: 'Python', detail5_desc: '能够使用Python进行数据处理、脚本编写与简单的机器学习应用。在课程项目中用Python实现视觉识别与机械臂协同控制。',
+          detail6_title: '数据分析', detail6_desc: '具备使用Excel、Python(pandas/matplotlib)进行数据清洗、分析与可视化的能力。曾为数字化车间看板项目开发实时数据展示功能。',
+          works_title: '作品', works_empty: '还没有作品，在下方添加吧！',
+          form_name_placeholder: '作品名称', form_tag_placeholder: '标签（如：课程设计）',
+          form_desc_placeholder: '作品描述（可选）', form_add_btn: '添加',
+          form_image_label: '选择图片', form_image_clear: '清除',
+          work_remove_aria: '删除此作品',
+          contact_title: '联系方式',
+          contact_wechat: '微信', wechat_id: 'LiuZiQin20071212',
+          contact_qq: 'QQ', qq_id: '3253500385',
+          contact_phone: '电话', phone_number: '186 9581 7670',
+          contact_email: '个人邮箱', email_address: '3253500385@qq.com'
+        },
+        en: {
+          name_first: 'Liu', name_middle: 'Zi', name_last: 'Qin',
+          tagline: 'Zhengzhou College of Finance & Economics · School of Intelligent Engineering · Intelligent Manufacturing',
+          photo_placeholder: 'Click to upload', photo_clear: 'Clear',
+          bio: 'Hi! I\'m <span class="highlight">Liu Ziqin</span>, from <span class="highlight-teal">Zhengzhou College of Finance & Economics</span>, studying <span class="highlight">Intelligent Manufacturing</span> at the <span class="highlight-teal">School of Intelligent Engineering</span>. I\'m passionate about combining <strong>engineering thinking</strong> with <strong>creative design</strong>, and love exploring smart hardware, industrial robotics, and digital manufacturing. Between code and machinery, I look for that perfect "precision feel"—rotation errors under 3 degrees, bouncing colored hard shadows, and that spring-back when you press a button.<br><br>Currently focused on interdisciplinary practice in <strong>Intelligent Manufacturing and Neo-Brutalist Playful</strong> style. I love telling stories with geometric shapes and solid color blocks, and bringing ideas to life with sensors and actuators. Not smooth—just fun and durable.',
+          skills_title: 'Skills · Toolbox',
+          skill1: 'Intelligent Manufacturing', skill2: 'Industrial Robotics', skill3: 'CAD/CAM',
+          skill4: 'PLC Programming', skill5: 'Python', skill6: 'Data Analysis',
+          detail1_title: 'Intelligent Manufacturing', detail1_desc: 'Familiar with intelligent manufacturing system architecture and the basic principles of industrial information systems like MES and ERP. Participated in digital workshop training, mastering production process optimization and equipment networking.',
+          detail2_title: 'Industrial Robotics', detail2_desc: 'Master the basic principles and programming methods of six-axis industrial robots, capable of simple trajectory teaching and logic control. Participated in the smart sorting robotic arm course project.',
+          detail3_title: 'CAD/CAM', detail3_desc: 'Proficient in SolidWorks and AutoCAD for 3D modeling and engineering drawings, with knowledge of CAM machining processes and basic CNC programming.',
+          detail4_title: 'PLC Programming', detail4_desc: 'Master basic programming and debugging of Siemens S7-200/1200 series PLCs, able to use ladder diagrams for motor control and sensor signal processing.',
+          detail5_title: 'Python', detail5_desc: 'Able to use Python for data processing, scripting, and simple machine learning applications. Used Python in course projects for visual recognition and robotic arm control.',
+          detail6_title: 'Data Analysis', detail6_desc: 'Capable of data cleaning, analysis, and visualization using Excel and Python (pandas/matplotlib). Developed real-time data display for a digital workshop dashboard project.',
+          works_title: 'Works', works_empty: 'No works yet. Add one below!',
+          form_name_placeholder: 'Work name', form_tag_placeholder: 'Tag (e.g. Course Project)',
+          form_desc_placeholder: 'Description (optional)', form_add_btn: 'Add',
+          form_image_label: 'Choose Image', form_image_clear: 'Clear',
+          work_remove_aria: 'Remove this work',
+          contact_title: 'Contact',
+          contact_wechat: 'WeChat', wechat_id: 'LiuZiQin20071212',
+          contact_qq: 'QQ', qq_id: '3253500385',
+          contact_phone: 'Phone', phone_number: '186 9581 7670',
+          contact_email: 'Personal Email', email_address: '3253500385@qq.com'
+        }
+      };
+
+      let currentLang = 'zh';
+      const elements = document.querySelectorAll('[data-i18n]');
+      const placeholderElements = document.querySelectorAll('[data-i18n-placeholder]');
+      const langSwitch = document.getElementById('langSwitch');
+
+      let works = [];
+      let pendingImageDataUrl = null;
+
+      const worksList = document.getElementById('worksList');
+      const worksEmpty = document.getElementById('worksEmpty');
+      const workForm = document.getElementById('workForm');
+      const workNameInput = document.getElementById('workName');
+      const workTagInput = document.getElementById('workTag');
+      const workDescInput = document.getElementById('workDesc');
+      const workImageInput = document.getElementById('workImage');
+      const workImagePreview = document.getElementById('workImagePreview');
+      const workImagePreviewImg = document.getElementById('workImagePreviewImg');
+      const workImageClear = document.getElementById('workImageClear');
+
+      const photoInput = document.getElementById('photoInput');
+      const photoImg = document.getElementById('photoImg');
+      const photoPlaceholder = document.getElementById('photoPlaceholder');
+      const photoClearBtn = document.getElementById('photoClearBtn');
+
+      // 照片上传
+      photoInput.addEventListener('change', function() {
+        const file = this.files && this.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          photoImg.src = e.target.result;
+          photoImg.style.display = 'block';
+          photoPlaceholder.style.display = 'none';
+          photoClearBtn.classList.add('show');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      photoClearBtn.addEventListener('click', function() {
+        photoInput.value = '';
+        photoImg.src = '';
+        photoImg.style.display = 'none';
+        photoPlaceholder.style.display = 'flex';
+        photoClearBtn.classList.remove('show');
+      });
+
+      // 作品图片上传
+      workImageInput.addEventListener('change', function() {
+        const file = this.files && this.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          pendingImageDataUrl = e.target.result;
+          workImagePreviewImg.src = pendingImageDataUrl;
+          workImagePreview.classList.add('show');
+          workImageClear.classList.add('show');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      workImageClear.addEventListener('click', function() {
+        pendingImageDataUrl = null;
+        workImageInput.value = '';
+        workImagePreviewImg.src = '';
+        workImagePreview.classList.remove('show');
+        workImageClear.classList.remove('show');
+      });
+
+      function renderWorks() {
+        worksList.innerHTML = '';
+        if (works.length === 0) {
+          worksEmpty.style.display = 'block';
+        } else {
+          worksEmpty.style.display = 'none';
+          works.forEach((work, index) => {
+            const item = document.createElement('div');
+            item.className = 'work-item';
+
+            const idx = document.createElement('div');
+            idx.className = 'work-index';
+            idx.textContent = index + 1;
+
+            const content = document.createElement('div');
+            content.className = 'work-content';
+
+            if (work.image) {
+              const imgWrap = document.createElement('div');
+              imgWrap.className = 'work-image';
+              const img = document.createElement('img');
+              img.src = work.image;
+              img.alt = work.name;
+              imgWrap.appendChild(img);
+              content.appendChild(imgWrap);
+            }
+
+            const textWrap = document.createElement('div');
+            textWrap.className = 'work-text';
+
+            const nameRow = document.createElement('div');
+            nameRow.className = 'work-name';
+            const nameSpan = document.createElement('span');
+            nameSpan.textContent = work.name;
+            nameRow.appendChild(nameSpan);
+            if (work.tag) {
+              const tagSpan = document.createElement('span');
+              tagSpan.className = 'work-tag';
+              tagSpan.textContent = work.tag;
+              nameRow.appendChild(tagSpan);
+            }
+            textWrap.appendChild(nameRow);
+
+            if (work.desc) {
+              const desc = document.createElement('div');
+              desc.className = 'work-desc';
+              desc.textContent = work.desc;
+              textWrap.appendChild(desc);
+            }
+
+            content.appendChild(textWrap);
+
+            const removeBtn = document.createElement('button');
+            removeBtn.className = 'work-remove';
+            removeBtn.type = 'button';
+            removeBtn.setAttribute('aria-label', translations[currentLang].work_remove_aria || 'Remove');
+            removeBtn.textContent = '×';
+            removeBtn.addEventListener('click', () => {
+              works.splice(index, 1);
+              renderWorks();
+            });
+
+            item.appendChild(idx);
+            item.appendChild(content);
+            item.appendChild(removeBtn);
+            worksList.appendChild(item);
+          });
+        }
+      }
+
+      workForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = workNameInput.value.trim();
+        if (!name) return;
+        works.push({
+          name: name,
+          tag: workTagInput.value.trim(),
+          desc: workDescInput.value.trim(),
+          image: pendingImageDataUrl || null
+        });
+        workNameInput.value = '';
+        workTagInput.value = '';
+        workDescInput.value = '';
+        pendingImageDataUrl = null;
+        workImageInput.value = '';
+        workImagePreviewImg.src = '';
+        workImagePreview.classList.remove('show');
+        workImageClear.classList.remove('show');
+        renderWorks();
+      });
+
+      function updateLanguage(lang) {
+        const dict = translations[lang];
+        if (!dict) return;
+
+        elements.forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key] !== undefined) {
+            if (key === 'bio') {
+              el.innerHTML = dict[key];
+            } else {
+              el.textContent = dict[key];
+            }
+          }
+        });
+
+        placeholderElements.forEach(el => {
+          const key = el.getAttribute('data-i18n-placeholder');
+          if (dict[key] !== undefined) {
+            el.setAttribute('placeholder', dict[key]);
+          }
+        });
+
+        if (lang === 'zh') {
+          langSwitch.textContent = 'EN';
+          langSwitch.setAttribute('aria-label', 'Switch to English');
+        } else {
+          langSwitch.textContent = '中文';
+          langSwitch.setAttribute('aria-label', '切换到中文');
+        }
+
+        document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+        currentLang = lang;
+        renderWorks();
+      }
+
+      updateLanguage('zh');
+      renderWorks();
+
+      langSwitch.addEventListener('click', () => {
+        const next = currentLang === 'zh' ? 'en' : 'zh';
+        updateLanguage(next);
+      });
+    })();
+  </script>
+</body>
+</html>
